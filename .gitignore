@@ -1,0 +1,29 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+*.log
+
+# Docker
+.docker/
+docker-compose.override.yml
+.env
+
+# MacOS
+.DS_Store
+
+# ReSharper / JetBrains
+.idea/
+*.DotSettings.user
+
+# Other
+node_modules/
+dist/
+*.tmp
+*.bak

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/ApiService/">
+    <Project Path="ApiService/AspireKnowledgeBase.ApiService.csproj" />
+  </Folder>
+  <Folder Name="/AppHost/">
+    <Project Path="AppHost/AspireKnowledgeBase.AppHost.csproj" />
+  </Folder>
+  <Folder Name="/ServiceDefaults/">
+    <Project Path="ServiceDefaults/AspireKnowledgeBase.ServiceDefaults.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,6 @@
+@AspireKnowledgeBase.ApiService_HostAddress = http://localhost:5212
+
+GET {{AspireKnowledgeBase.ApiService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
