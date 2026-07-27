@@ -8,4 +8,7 @@
   <Folder Name="/ServiceDefaults/">
     <Project Path="ServiceDefaults/AspireKnowledgeBase.ServiceDefaults.csproj" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="AspireKnowledgeBase.Tests/AspireKnowledgeBase.Tests.csproj" />
+  </Folder>
 </Solution>
