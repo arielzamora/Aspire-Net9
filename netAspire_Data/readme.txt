@@ -1,12 +1,15 @@
-# Architecture C4 Model
-This document provides context for the architecture.
+netAspire_Data - Carpeta de conocimiento
+========================================
 
-## System Context
-The AspireKnowledgeBase system is designed to allow local RAG processing.
-Users upload PDF and TXT files, which are parsed and indexed.
-Ollama with deepseek-r1 provides the LLM capabilities to answer questions based on the local files.
+Esta carpeta contiene los documentos sobre los que responde el chat.
 
-## Containers
-- AppHost: Orchestrates the Aspire solution, mapping Ollama.
-- ApiService: Connects to the LLM and the local file directory (netAspire_Data) to parse documents.
-- ServiceDefaults: Provides default Aspire telemetry and configurations.
+- En cada pregunta, ApiService lee todos los archivos .pdf y .txt de esta
+  carpeta (incluidas subcarpetas), extrae su texto y lo envía completo como
+  contexto al modelo deepseek-r1 en Ollama. No hay indexado ni embeddings.
+- Este readme.txt se excluye explícitamente y no se envía al modelo.
+- Para consultar tus propios documentos, copialos acá. El .gitignore de esta
+  carpeta evita que se suban al repositorio: solo se versionan los
+  documentos de ejemplo.
+- Cuanto más texto haya, más grande es el prompt. Si supera la ventana de
+  contexto configurada (Ollama:NumCtx), la API registra un warning y Ollama
+  trunca el contexto.

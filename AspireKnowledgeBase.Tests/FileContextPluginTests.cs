@@ -80,6 +80,37 @@ public class FileContextPluginTests
     }
 
     [Fact]
+    public void ReadFilesContext_ExcludesFolderReadme_ButKeepsReadmesInSubfolders()
+    {
+        // Arrange
+        var tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        var subDirectory = Path.Combine(tempDirectory, "sub");
+        Directory.CreateDirectory(subDirectory);
+
+        try
+        {
+            File.WriteAllText(Path.Combine(tempDirectory, "README.txt"), "Explicación de la carpeta.");
+            File.WriteAllText(Path.Combine(subDirectory, "readme.txt"), "Documento en subcarpeta.");
+            File.WriteAllText(Path.Combine(tempDirectory, "doc.txt"), "Contenido real.");
+
+            var plugin = new FileContextPlugin(tempDirectory);
+
+            // Act
+            var result = plugin.ReadFilesContext();
+
+            // Assert
+            Assert.DoesNotContain("Explicación de la carpeta.", result);
+            Assert.Contains("Documento en subcarpeta.", result);
+            Assert.Contains("Contenido real.", result);
+        }
+        finally
+        {
+            // Clean up
+            Directory.Delete(tempDirectory, true);
+        }
+    }
+
+    [Fact]
     public void ReadFilesContext_IgnoresOtherExtensions_WhenMixedFilesExist()
     {
         // Arrange

@@ -5,6 +5,9 @@ namespace AspireKnowledgeBase.ApiService;
 
 public class FileContextPlugin
 {
+    // Archivo que documenta la carpeta de conocimiento; no es contenido para el modelo.
+    public const string FolderReadmeFileName = "readme.txt";
+
     private readonly string _directoryPath;
 
     public FileContextPlugin(string directoryPath)
@@ -21,7 +24,8 @@ public class FileContextPlugin
         {
             var files = Directory.GetFiles(_directoryPath, "*.*", SearchOption.AllDirectories)
                                  .Where(f => f.EndsWith(".txt", StringComparison.OrdinalIgnoreCase) ||
-                                             f.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase));
+                                             f.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
+                                 .Where(f => !IsFolderReadme(f));
 
             foreach (var file in files)
             {
@@ -41,4 +45,8 @@ public class FileContextPlugin
         }
         return context.ToString();
     }
+
+    private bool IsFolderReadme(string file) =>
+        string.Equals(Path.GetFullPath(file), Path.GetFullPath(Path.Combine(_directoryPath, FolderReadmeFileName)),
+                      StringComparison.OrdinalIgnoreCase);
 }

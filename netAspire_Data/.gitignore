@@ -1,0 +1,9 @@
+# Carpeta de conocimiento: solo se versionan los documentos de ejemplo.
+# Cualquier otro archivo que se agregue acá queda fuera de git.
+*
+!.gitignore
+!readme.txt
+!AZ-305_escenarios_avanzados.pdf
+!AZ-305_well_architected.pdf
+!AGC _ CCT Empresas Informáticas_v.1.5.pdf
+!AGC _ Anexo _ CCT Empresas Informáticas Primer Trimestre 2026 (1).pdf
