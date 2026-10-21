@@ -53,6 +53,33 @@ public class FileContextPluginTests
     }
 
     [Fact]
+    public void ReadFilesContext_SeparatesEachFileWithNewLine()
+    {
+        // Arrange
+        var tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        Directory.CreateDirectory(tempDirectory);
+
+        try
+        {
+            File.WriteAllText(Path.Combine(tempDirectory, "a.txt"), "uno");
+            File.WriteAllText(Path.Combine(tempDirectory, "b.txt"), "dos");
+
+            var plugin = new FileContextPlugin(tempDirectory);
+
+            // Act
+            var lines = plugin.ReadFilesContext().Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+
+            // Assert
+            Assert.Equal(["dos", "uno"], lines.OrderBy(l => l));
+        }
+        finally
+        {
+            // Clean up
+            Directory.Delete(tempDirectory, true);
+        }
+    }
+
+    [Fact]
     public void ReadFilesContext_IgnoresOtherExtensions_WhenMixedFilesExist()
     {
         // Arrange

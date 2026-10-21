@@ -51,7 +51,7 @@ export class AppComponent {
     this.scrollToBottom();
 
     // Llamar al endpoint POST del ApiService
-    this.http.post<{ answer: string }>(`/api/ask-my-docs?question=${encodeURIComponent(query)}`, null)
+    this.http.post<{ answer: string }>('/api/ask-my-docs', { question: query })
       .subscribe({
         next: (response) => {
           const duration = ((Date.now() - startTime) / 1000).toFixed(1);

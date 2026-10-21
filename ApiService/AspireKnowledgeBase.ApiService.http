@@ -1,6 +1,11 @@
 @AspireKnowledgeBase.ApiService_HostAddress = http://localhost:5212
 
-GET {{AspireKnowledgeBase.ApiService_HostAddress}}/weatherforecast/
+POST {{AspireKnowledgeBase.ApiService_HostAddress}}/ask-my-docs
+Content-Type: application/json
 Accept: application/json
+
+{
+  "question": "¿De qué tratan los documentos?"
+}
 
 ###
