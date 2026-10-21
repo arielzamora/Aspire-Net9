@@ -77,7 +77,7 @@ dotnet test
 
 Las decisiones de diseño técnico clave para este proyecto se documentan en los siguientes registros:
 
-* [ADR 1: Registro de Decisiones de Arquitectura (ADR)](file:///c:/Repos/AspireKnowledgeBase/docs/adr/0001-record-architecture-decisions.md)
-* [ADR 2: Orquestación Local de LLM con Ollama y .NET Aspire](file:///c:/Repos/AspireKnowledgeBase/docs/adr/0002-local-llm-orchestration-with-ollama.md)
-* [ADR 3: Integración de Frontend de Angular en .NET Aspire](file:///c:/Repos/AspireKnowledgeBase/docs/adr/0003-angular-frontend-integration.md)
-* [ADR 4: Compatibilidad de Entorno con RollForward en SDKs de .NET](file:///c:/Repos/AspireKnowledgeBase/docs/adr/0004-rollforward-for-cross-sdk-compatibility.md)
+* [ADR 1: Registro de Decisiones de Arquitectura (ADR)](docs/adr/0001-record-architecture-decisions.md)
+* [ADR 2: Orquestación Local de LLM con Ollama y .NET Aspire](docs/adr/0002-local-llm-orchestration-with-ollama.md)
+* [ADR 3: Integración de Frontend de Angular en .NET Aspire](docs/adr/0003-angular-frontend-integration.md)
+* [ADR 4: Compatibilidad de Entorno con RollForward en SDKs de .NET](docs/adr/0004-rollforward-for-cross-sdk-compatibility.md)
