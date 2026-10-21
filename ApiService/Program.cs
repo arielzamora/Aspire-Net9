@@ -12,9 +12,10 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.Configure<OllamaOptions>(builder.Configuration.GetSection(OllamaOptions.SectionName));
 
-var endpoint = builder.Configuration.GetConnectionString("ollama") ?? "http://localhost:11434";
+var ollamaConnection = OllamaConnection.Parse(builder.Configuration.GetConnectionString("ollama"));
 builder.Services.AddSingleton<IOllamaApiClient>(sp =>
-    new OllamaApiClient(endpoint, sp.GetRequiredService<IOptions<OllamaOptions>>().Value.Model));
+    new OllamaApiClient(ollamaConnection.Endpoint,
+        ollamaConnection.Model ?? sp.GetRequiredService<IOptions<OllamaOptions>>().Value.Model));
 builder.Services.AddSingleton<ILlmClient, OllamaLlmClient>();
 
 var dataPath = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "..", "netAspire_Data"));

@@ -15,6 +15,31 @@ public sealed class OllamaOptions
     public int NumCtx { get; set; } = 8192;
 }
 
+public sealed record OllamaConnection(Uri Endpoint, string? Model)
+{
+    public static readonly Uri DefaultEndpoint = new("http://localhost:11434");
+
+    // Acepta el formato que inyecta Aspire ("Endpoint=http://...;Model=deepseek-r1")
+    // o una URL directa (ejecución manual). Sin valor, usa Ollama en localhost:11434.
+    public static OllamaConnection Parse(string? connectionString)
+    {
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            return new(DefaultEndpoint, null);
+        }
+
+        if (Uri.TryCreate(connectionString, UriKind.Absolute, out var uri))
+        {
+            return new(uri, null);
+        }
+
+        var builder = new System.Data.Common.DbConnectionStringBuilder { ConnectionString = connectionString };
+        var endpoint = builder.TryGetValue("Endpoint", out var e) ? new Uri(e.ToString()!) : DefaultEndpoint;
+        var model = builder.TryGetValue("Model", out var m) ? m.ToString() : null;
+        return new(endpoint, model);
+    }
+}
+
 public interface ILlmClient
 {
     Task<string> AskAsync(string prompt, CancellationToken cancellationToken);

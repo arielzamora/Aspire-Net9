@@ -4,7 +4,7 @@ var ollama = builder.AddOllama("ollama")
                     .AddModel("deepseek-r1");
 
 var apiService = builder.AddProject("apiservice", "../ApiService/AspireKnowledgeBase.ApiService.csproj")
-                        .WithReference(ollama);
+                        .WithReference(ollama, connectionName: "ollama");
 
 builder.AddNpmApp("web", "../web")
        .WithReference(apiService)
