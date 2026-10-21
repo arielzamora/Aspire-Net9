@@ -1,7 +1,5 @@
-using Microsoft.SemanticKernel;
 using OllamaSharp;
 using AspireKnowledgeBase.ApiService;
-using Microsoft.Extensions.AI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,7 +12,6 @@ builder.Services.AddSwaggerGen();
 var endpoint = builder.Configuration.GetConnectionString("ollama") ?? "http://localhost:11434";
 var ollamaClient = new OllamaApiClient(endpoint, "deepseek-r1");
 
-builder.Services.AddKernel();
 var dataPath = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "..", "netAspire_Data"));
 builder.Services.AddSingleton(new FileContextPlugin(dataPath));
 
@@ -24,7 +21,7 @@ app.UseExceptionHandler();
 app.UseSwagger();
 app.UseSwaggerUI();
 
-app.MapPost("/ask-my-docs", async (string question, Kernel kernel, FileContextPlugin plugin) =>
+app.MapPost("/ask-my-docs", async (string question, FileContextPlugin plugin) =>
 {
     var context = plugin.ReadFilesContext();
     var prompt = $"Usa el siguiente contexto para responder a la pregunta:\n\n{context}\n\nPregunta: {question}";

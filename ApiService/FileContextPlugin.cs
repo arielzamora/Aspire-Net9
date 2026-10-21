@@ -1,5 +1,3 @@
-using Microsoft.SemanticKernel;
-using System.ComponentModel;
 using UglyToad.PdfPig;
 
 namespace AspireKnowledgeBase.ApiService;
@@ -13,7 +11,7 @@ public class FileContextPlugin
         _directoryPath = directoryPath;
     }
 
-    [KernelFunction, Description("Reads the content of local PDF and TXT files to use as knowledge base context.")]
+    /// <summary>Reads the content of local PDF and TXT files to use as knowledge base context.</summary>
     public string ReadFilesContext()
     {
         var context = string.Empty;
