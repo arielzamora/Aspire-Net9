@@ -5,7 +5,7 @@ using Microsoft.Extensions.AI;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// builder.AddServiceDefaults(); // ServiceDefaults Extensions no está en este proyecto base
+builder.AddServiceDefaults();
 
 builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
@@ -39,6 +39,6 @@ app.MapPost("/ask-my-docs", async (string question, Kernel kernel, FileContextPl
     return Results.Ok(new { Answer = answer });
 });
 
-// app.MapDefaultEndpoints();
+app.MapDefaultEndpoints();
 
 app.Run();
